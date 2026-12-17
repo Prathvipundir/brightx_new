@@ -1,0 +1,54 @@
+{
+  "name": "brightxstain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BrightXstain e-commerce platform monorepo: storefront, admin dashboard, API and shared packages.",
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "npm install && npm run docker:up && npm run db:migrate:deploy && npm run build:packages",
+    "dev": "turbo run dev",
+    "dev:storefront": "turbo run dev --filter=@brightxstain/storefront...",
+    "dev:admin": "turbo run dev --filter=@brightxstain/admin...",
+    "dev:api": "turbo run dev --filter=@brightxstain/api...",
+    "build": "turbo run build",
+    "build:packages": "turbo run build --filter=./packages/*",
+    "start": "turbo run start",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint -- --fix",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "clean": "turbo run clean && rimraf node_modules .turbo",
+    "docker:up": "docker compose up -d --wait",
+    "docker:down": "docker compose down",
+    "docker:reset": "docker compose down -v",
+    "docker:logs": "docker compose logs -f",
+    "db:generate": "npm run db:generate -w @brightxstain/database",
+    "db:migrate": "npm run db:migrate -w @brightxstain/database",
+    "db:migrate:deploy": "npm run db:migrate:deploy -w @brightxstain/database",
+    "db:reset": "npm run db:reset -w @brightxstain/database",
+    "db:seed": "npm run db:seed -w @brightxstain/database",
+    "db:studio": "npm run db:studio -w @brightxstain/database"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "rimraf": "^6.1.2",
+    "turbo": "^2.11.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

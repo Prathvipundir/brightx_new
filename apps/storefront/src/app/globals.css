@@ -1,0 +1,239 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+ * BrightX design tokens
+ * Warm ivory surfaces, charcoal type, deep forest green as the brand colour,
+ * fresh mint as the accent and a soft blue used sparingly.
+ * Older token names (clay, moss, gold, sale) are kept as aliases so every
+ * component follows the BrightX palette.
+ * ------------------------------------------------------------------------ */
+@theme {
+  /* Surfaces */
+  --color-ivory: #f8f6f0;
+  --color-paper: #fdfcf9;
+  --color-sand: #eff1ea;
+  --color-linen: #e5e9e1;
+  --color-line: #e3e5de;
+  --color-line-strong: #c9cfc5;
+
+  /* Ink (charcoal) */
+  --color-ink: #1f2522;
+  --color-ink-soft: #3b423e;
+  --color-muted: #69716c;
+  --color-subtle: #9ba29d;
+
+  /* Brand */
+  --color-forest: #1e4d3b;
+  --color-forest-dark: #153a2c;
+  --color-forest-soft: #e3ece6;
+  --color-mint: #9ad9bb;
+  --color-mint-soft: #ebf6f0;
+  --color-sky: #5e8fb8;
+  --color-sky-soft: #e9f1f8;
+
+  /* Aliases for older component names */
+  --color-clay: #1e4d3b;
+  --color-clay-dark: #153a2c;
+  --color-clay-soft: #e3ece6;
+  --color-moss: #1e4d3b;
+  --color-moss-soft: #e3ece6;
+  --color-gold: #d39a2c;
+  --color-gold-soft: #fbf4e4;
+
+  /* Feedback */
+  --color-sale: #2d7a52;
+  --color-success: #2d7a52;
+  --color-success-soft: #e6f3eb;
+  --color-warning: #9a6a12;
+  --color-warning-soft: #f8efd9;
+  --color-danger: #b3352a;
+  --color-danger-soft: #f8e4e1;
+
+  /* Radii */
+  --radius-card: 1.25rem;
+  --radius-image: 1rem;
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-display-xl: clamp(2.75rem, 6.5vw, 5.75rem);
+  --text-display-xl--line-height: 1;
+  --text-display-lg: clamp(2.25rem, 4.6vw, 4rem);
+  --text-display-lg--line-height: 1.05;
+  --text-display-md: clamp(2rem, 3.6vw, 3.25rem);
+  --text-display-md--line-height: 1.05;
+  --text-display-sm: clamp(1.625rem, 2.4vw, 2.25rem);
+  --text-display-sm--line-height: 1.1;
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1rem;
+  --text-eyebrow--letter-spacing: 0.16em;
+
+  /* Motion */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Elevation */
+  --shadow-soft: 0 1px 2px rgb(30 77 59 / 0.04), 0 10px 30px -14px rgb(30 77 59 / 0.16);
+  --shadow-lift: 0 2px 6px rgb(30 77 59 / 0.05), 0 24px 48px -24px rgb(30 77 59 / 0.28);
+  --shadow-drawer: -24px 0 64px -24px rgb(31 37 34 / 0.3);
+
+  /* Layout */
+  --container-page: 90rem;
+
+  /* Animations */
+  --animate-fade-in: fade-in 0.5s var(--ease-premium) both;
+  --animate-fade-up: fade-up 0.7s var(--ease-premium) both;
+  --animate-slide-in-right: slide-in-right 0.45s var(--ease-premium) both;
+  --animate-slide-in-left: slide-in-left 0.45s var(--ease-premium) both;
+  --animate-scale-in: scale-in 0.3s var(--ease-premium) both;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes slide-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  ::selection {
+    @apply bg-mint text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-forest outline-2 outline-offset-2;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  /* Scroll-triggered reveal (see components/ui/reveal.tsx). */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.9s var(--ease-premium),
+      transform 0.9s var(--ease-premium);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-sand) 0%,
+      var(--color-paper) 50%,
+      var(--color-sand) 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  .prose-nova {
+    @apply text-ink-soft text-[15px] leading-7;
+  }
+  .prose-nova h2 {
+    @apply font-display text-ink mt-12 mb-4 text-3xl first:mt-0;
+  }
+  .prose-nova h3 {
+    @apply text-ink mt-8 mb-2 text-base font-medium;
+  }
+  .prose-nova p {
+    @apply mb-4;
+  }
+  .prose-nova ul {
+    @apply marker:text-subtle mb-4 list-disc space-y-1.5 pl-5;
+  }
+  .prose-nova a {
+    @apply decoration-line-strong hover:decoration-ink underline underline-offset-4;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

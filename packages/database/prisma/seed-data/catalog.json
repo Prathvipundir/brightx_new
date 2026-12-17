@@ -1,0 +1,1025 @@
+{
+  "categories": [
+    {
+      "slug": "floor-cleaner",
+      "name": "Floor Cleaners",
+      "tagline": "Fresh floors, every room",
+      "description": "Liquid floor cleaners in citrus, lavender and floral fragrances for everyday mopping.",
+      "image": "https://brightxstain.com/storage/product/2026-04-10-69d8a34b6eef7.webp",
+      "subcategories": []
+    },
+    {
+      "slug": "toilet-cleaner",
+      "name": "Toilet Cleaners",
+      "tagline": "A cleaner bathroom",
+      "description": "Thick toilet cleaners with an angled nozzle that reaches under the rim.",
+      "image": "https://brightxstain.com/storage/product/2026-04-29-69f1e1e372311.webp",
+      "subcategories": []
+    },
+    {
+      "slug": "phenyl",
+      "name": "Phenyl",
+      "tagline": "For floors and bathrooms",
+      "description": "Jasmine and pine phenyl for tiles, marble, granite and other washable floors.",
+      "image": "https://brightxstain.com/storage/product/2026-05-22-6a1000be5ebd1.webp",
+      "subcategories": []
+    },
+    {
+      "slug": "dish-wash",
+      "name": "Dish Wash",
+      "tagline": "Sparkling utensils",
+      "description": "Grease-cutting dishwashing liquid for everyday utensils, pots and pans.",
+      "image": "https://brightxstain.com/storage/product/2026-04-10-69d8add449dea.webp",
+      "subcategories": []
+    },
+    {
+      "slug": "liquid-detergents",
+      "name": "Liquid Detergents",
+      "tagline": "Laundry made simple",
+      "description": "Liquid detergent for front-load and top-load washing machines.",
+      "image": "https://brightxstain.com/storage/product/2026-04-28-69f09ca573f20.webp",
+      "subcategories": []
+    },
+    {
+      "slug": "surface-cleaner",
+      "name": "Surface Cleaners",
+      "tagline": "Clear, streak-free shine",
+      "description": "Glass and surface cleaners for windows, mirrors, chrome and stainless steel.",
+      "image": "https://brightxstain.com/storage/product/2026-04-21-69e7442a93d88.webp",
+      "subcategories": []
+    },
+    {
+      "slug": "hand-wash",
+      "name": "Hand Wash",
+      "tagline": "Clean hands",
+      "description": "Hand wash from BrightX.",
+      "image": "",
+      "subcategories": []
+    }
+  ],
+  "brands": [
+    {
+      "slug": "brightx",
+      "name": "BrightX",
+      "origin": "India",
+      "founded": null,
+      "tagline": "Cleaning and hygiene for modern homes",
+      "story": "BrightX makes everyday cleaning and hygiene products for homes across India: floor cleaners, phenyl, toilet cleaners, dish wash, laundry detergent and glass cleaner.",
+      "image": ""
+    }
+  ],
+  "products": [
+    {
+      "id": "BX-LD-MATIC-1200",
+      "slug": "brightx-matic-2-in-1-liquid-detergent-1200-ml",
+      "name": "BrightX Matic 2-in-1 Liquid Detergent",
+      "brand": "brightx",
+      "category": "liquid-detergents",
+      "subcategory": "Fresh",
+      "price": 199,
+      "mrp": 799,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-04-28-69f09ca573f20.webp",
+        "https://brightxstain.com/storage/product/2026-04-28-69f09ca5df968.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "1.2 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "A liquid laundry detergent for both front-load and top-load washing machines, in a pouch with an easy-pour nozzle.",
+      "highlights": [
+        "For front-load and top-load machines",
+        "Easy-pour nozzle pouch",
+        "Fresh fragrance"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "1.2 L"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Fresh"
+        }
+      ],
+      "tags": [
+        "range:brightx-matic-2-in-1-liquid-detergent",
+        "bestseller",
+        "featured"
+      ],
+      "createdAt": "2026-03-01T00:00:00.000Z"
+    },
+    {
+      "id": "BX-DW-750",
+      "slug": "brightx-dishwash-750-ml",
+      "name": "BrightX Dishwash",
+      "brand": "brightx",
+      "category": "dish-wash",
+      "subcategory": "",
+      "price": 189,
+      "mrp": 699,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-04-10-69d8add1de7b6.webp",
+        "https://brightxstain.com/storage/product/2026-04-10-69d8add449dea.webp",
+        "https://brightxstain.com/storage/product/2026-04-10-69d8add294e63.webp",
+        "https://brightxstain.com/storage/product/2026-04-10-69d8add6c68b6.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "750 ml"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "A grease-cutting dishwashing liquid for everyday utensils, pots and pans, for dishes that come out clean with a streak-free shine.",
+      "highlights": [
+        "Cuts through grease on utensils, pots and pans",
+        "Streak-free shine",
+        "Flip-top bottle for easy dispensing"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "750 ml"
+        }
+      ],
+      "tags": [
+        "range:brightx-dishwash",
+        "bestseller",
+        "featured"
+      ],
+      "createdAt": "2026-03-05T00:00:00.000Z"
+    },
+    {
+      "id": "BX-DW-500",
+      "slug": "brightx-dishwash-500-ml",
+      "name": "BrightX Dishwash",
+      "brand": "brightx",
+      "category": "dish-wash",
+      "subcategory": "",
+      "price": 399,
+      "mrp": 499,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-04-10-69d8acd8f0103.webp",
+        "https://brightxstain.com/storage/product/2026-04-10-69d8acdc13776.webp",
+        "https://brightxstain.com/storage/product/2026-04-10-69d8acda0252c.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "500 ml"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "A grease-cutting dishwashing liquid for everyday utensils, pots and pans, for dishes that come out clean with a streak-free shine.",
+      "highlights": [
+        "Cuts through grease on utensils, pots and pans",
+        "Streak-free shine",
+        "Flip-top bottle for easy dispensing"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "500 ml"
+        }
+      ],
+      "tags": [
+        "range:brightx-dishwash",
+        "bestseller"
+      ],
+      "createdAt": "2026-03-09T00:00:00.000Z"
+    },
+    {
+      "id": "BX-PH-JAS-5L",
+      "slug": "brightx-jasmine-phenyl-5-l",
+      "name": "BrightX Jasmine Phenyl",
+      "brand": "brightx",
+      "category": "phenyl",
+      "subcategory": "Jasmine",
+      "price": 249,
+      "mrp": 449,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-05-22-6a1000be5ebd1.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a100139e0eea.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "5 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Jasmine Phenyl for floors and bathrooms. Suitable for tiles, marble, granite and other washable floors.",
+      "highlights": [
+        "Jasmine fragrance",
+        "For tiles, marble, granite and other washable floors",
+        "Dilute and mop: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "5 L"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Jasmine"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-jasmine-phenyl",
+        "bestseller",
+        "featured",
+        "value-pack"
+      ],
+      "createdAt": "2026-03-13T00:00:00.000Z"
+    },
+    {
+      "id": "BX-PH-JAS-1L",
+      "slug": "brightx-jasmine-phenyl-1-l",
+      "name": "BrightX Jasmine Phenyl",
+      "brand": "brightx",
+      "category": "phenyl",
+      "subcategory": "Jasmine",
+      "price": 169,
+      "mrp": 299,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-04-29-69f1d67202880.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a1001c6f1ff2.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "1 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Jasmine Phenyl for floors and bathrooms. Suitable for tiles, marble, granite and other washable floors.",
+      "highlights": [
+        "Jasmine fragrance",
+        "For tiles, marble, granite and other washable floors",
+        "Dilute and mop: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "1 L"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Jasmine"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-jasmine-phenyl",
+        "bestseller"
+      ],
+      "createdAt": "2026-03-17T00:00:00.000Z"
+    },
+    {
+      "id": "BX-PH-PINE-5L",
+      "slug": "brightx-pine-phenyl-5-l",
+      "name": "BrightX Pine Phenyl",
+      "brand": "brightx",
+      "category": "phenyl",
+      "subcategory": "Pine",
+      "price": 349,
+      "mrp": 449,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-05-22-6a100240a5a45.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a1002ae2703d.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "5 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Pine Phenyl for floors and bathrooms. Suitable for tiles, marble, granite and other washable floors.",
+      "highlights": [
+        "Pine fragrance",
+        "For tiles, marble, granite and other washable floors",
+        "Dilute and mop: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "5 L"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Pine"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-pine-phenyl",
+        "bestseller",
+        "value-pack"
+      ],
+      "createdAt": "2026-03-21T00:00:00.000Z"
+    },
+    {
+      "id": "BX-PH-PINE-1L",
+      "slug": "brightx-pine-phenyl-1-l",
+      "name": "BrightX Pine Phenyl",
+      "brand": "brightx",
+      "category": "phenyl",
+      "subcategory": "Pine",
+      "price": 119,
+      "mrp": 299,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-05-22-6a1002d831b1f.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a10034639aa1.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "1 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Pine Phenyl for floors and bathrooms. Suitable for tiles, marble, granite and other washable floors.",
+      "highlights": [
+        "Pine fragrance",
+        "For tiles, marble, granite and other washable floors",
+        "Dilute and mop: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "1 L"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Pine"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-pine-phenyl",
+        "bestseller"
+      ],
+      "createdAt": "2026-03-25T00:00:00.000Z"
+    },
+    {
+      "id": "BX-SC-GLASS-500",
+      "slug": "brightx-glass-cleaner-500-ml",
+      "name": "BrightX Glass Cleaner",
+      "brand": "brightx",
+      "category": "surface-cleaner",
+      "subcategory": "",
+      "price": 80,
+      "mrp": 299,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-04-21-69e7442a93d88.webp",
+        "https://brightxstain.com/storage/product/2026-04-21-69e74465ae394.webp",
+        "https://brightxstain.com/storage/product/2026-04-21-69e74467258a2.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "500 ml"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "A streak-free glass cleaner that lifts fingerprints, grease, smoke film and water spots from windows, mirrors and glass tables. Also suitable for chrome and stainless steel.",
+      "highlights": [
+        "Streak-free finish on glass and mirrors",
+        "Lifts fingerprints, grease and water spots",
+        "Also for chrome and stainless steel"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "500 ml"
+        },
+        {
+          "label": "How to use",
+          "value": "1. Turn the nozzle to the \"ON\" position. 2. Spray a fine mist onto the surface from about 20 cm away. 3. Wipe immediately with a clean, dry microfibre cloth or lint-free paper towel."
+        }
+      ],
+      "tags": [
+        "range:brightx-glass-cleaner",
+        "featured"
+      ],
+      "createdAt": "2026-03-29T00:00:00.000Z"
+    },
+    {
+      "id": "BX-FC-LAV-500",
+      "slug": "brightx-floor-cleaner-lavender-500-ml",
+      "name": "BrightX Floor Cleaner Lavender",
+      "brand": "brightx",
+      "category": "floor-cleaner",
+      "subcategory": "Lavender",
+      "price": 109,
+      "mrp": 299,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-03-30-69ca70f8314ac.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "500 ml"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Floor Cleaner in a lavender fragrance. A liquid floor cleaner for everyday mopping of washable floors that leaves your rooms smelling fresh.",
+      "highlights": [
+        "Lavender fragrance",
+        "For everyday mopping of washable floors",
+        "Dilute, mop and let dry: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "500 ml"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Lavender"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-floor-cleaner-lavender"
+      ],
+      "createdAt": "2026-04-02T00:00:00.000Z"
+    },
+    {
+      "id": "BX-FC-LAV-1L",
+      "slug": "brightx-floor-cleaner-lavender-1-l",
+      "name": "BrightX Floor Cleaner Lavender",
+      "brand": "brightx",
+      "category": "floor-cleaner",
+      "subcategory": "Lavender",
+      "price": 265,
+      "mrp": 265,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-05-31-6a1bcef77c03a.webp",
+        "https://brightxstain.com/storage/product/2026-05-31-6a1bcef719008.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "1 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Floor Cleaner in a lavender fragrance. A liquid floor cleaner for everyday mopping of washable floors that leaves your rooms smelling fresh.",
+      "highlights": [
+        "Lavender fragrance",
+        "For everyday mopping of washable floors",
+        "Dilute, mop and let dry: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "1 L"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Lavender"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-floor-cleaner-lavender"
+      ],
+      "createdAt": "2026-04-06T00:00:00.000Z"
+    },
+    {
+      "id": "BX-FC-LAV-5L",
+      "slug": "brightx-floor-cleaner-lavender-5-l",
+      "name": "BrightX Floor Cleaner Lavender",
+      "brand": "brightx",
+      "category": "floor-cleaner",
+      "subcategory": "Lavender",
+      "price": 499,
+      "mrp": 1299,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-04-10-69d8a79f0701b.webp",
+        "https://brightxstain.com/storage/product/2026-04-10-69d8a79f76040.webp",
+        "https://brightxstain.com/storage/product/2026-04-10-69d8a79fc2361.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "5 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Floor Cleaner in a lavender fragrance. A liquid floor cleaner for everyday mopping of washable floors that leaves your rooms smelling fresh.",
+      "highlights": [
+        "Lavender fragrance",
+        "For everyday mopping of washable floors",
+        "Dilute, mop and let dry: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "5 L"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Lavender"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-floor-cleaner-lavender",
+        "value-pack"
+      ],
+      "createdAt": "2026-04-10T00:00:00.000Z"
+    },
+    {
+      "id": "BX-FC-CIT-500",
+      "slug": "brightx-floor-cleaner-citrus-500-ml",
+      "name": "BrightX Floor Cleaner Citrus",
+      "brand": "brightx",
+      "category": "floor-cleaner",
+      "subcategory": "Citrus",
+      "price": 299,
+      "mrp": 299,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-05-29-6a1987ff1bc5e.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "500 ml"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Floor Cleaner in a citrus fragrance. A liquid floor cleaner for everyday mopping of washable floors that leaves your rooms smelling fresh.",
+      "highlights": [
+        "Citrus fragrance",
+        "For everyday mopping of washable floors",
+        "Dilute, mop and let dry: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "500 ml"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Citrus"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-floor-cleaner-citrus"
+      ],
+      "createdAt": "2026-04-14T00:00:00.000Z"
+    },
+    {
+      "id": "BX-FC-CIT-1L",
+      "slug": "brightx-floor-cleaner-citrus-1-l",
+      "name": "BrightX Floor Cleaner Citrus",
+      "brand": "brightx",
+      "category": "floor-cleaner",
+      "subcategory": "Citrus",
+      "price": 499,
+      "mrp": 499,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-06-02-6a1eda552816b.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "1 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Floor Cleaner in a citrus fragrance. A liquid floor cleaner for everyday mopping of washable floors that leaves your rooms smelling fresh.",
+      "highlights": [
+        "Citrus fragrance",
+        "For everyday mopping of washable floors",
+        "Dilute, mop and let dry: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "1 L"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Citrus"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-floor-cleaner-citrus"
+      ],
+      "createdAt": "2026-04-18T00:00:00.000Z"
+    },
+    {
+      "id": "BX-FC-CIT-5L",
+      "slug": "brightx-floor-cleaner-citrus-5-l",
+      "name": "BrightX Floor Cleaner Citrus",
+      "brand": "brightx",
+      "category": "floor-cleaner",
+      "subcategory": "Citrus",
+      "price": 499,
+      "mrp": 1299,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-05-22-6a1007cfcfdc5.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a10089155ad7.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a100891e046b.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a100892652b6.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "5 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Floor Cleaner in a citrus fragrance. A liquid floor cleaner for everyday mopping of washable floors that leaves your rooms smelling fresh.",
+      "highlights": [
+        "Citrus fragrance",
+        "For everyday mopping of washable floors",
+        "Dilute, mop and let dry: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "5 L"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Citrus"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-floor-cleaner-citrus",
+        "value-pack"
+      ],
+      "createdAt": "2026-04-22T00:00:00.000Z"
+    },
+    {
+      "id": "BX-FC-FLO-500",
+      "slug": "brightx-floor-cleaner-floral-500-ml",
+      "name": "BrightX Floor Cleaner Floral",
+      "brand": "brightx",
+      "category": "floor-cleaner",
+      "subcategory": "Floral",
+      "price": 109,
+      "mrp": 265,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-04-10-69d8a34b6eef7.webp",
+        "https://brightxstain.com/storage/product/2026-04-10-69d8a34bd07ee.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "500 ml"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Floor Cleaner in a floral fragrance. A liquid floor cleaner for everyday mopping of washable floors that leaves your rooms smelling fresh.",
+      "highlights": [
+        "Floral fragrance",
+        "For everyday mopping of washable floors",
+        "Dilute, mop and let dry: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "500 ml"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Floral"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-floor-cleaner-floral"
+      ],
+      "createdAt": "2026-04-26T00:00:00.000Z"
+    },
+    {
+      "id": "BX-FC-FLO-1L",
+      "slug": "brightx-floor-cleaner-floral-1-l",
+      "name": "BrightX Floor Cleaner Floral",
+      "brand": "brightx",
+      "category": "floor-cleaner",
+      "subcategory": "Floral",
+      "price": 499,
+      "mrp": 499,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-06-01-6a1d2cfa4c6dd.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "1 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Floor Cleaner in a floral fragrance. A liquid floor cleaner for everyday mopping of washable floors that leaves your rooms smelling fresh.",
+      "highlights": [
+        "Floral fragrance",
+        "For everyday mopping of washable floors",
+        "Dilute, mop and let dry: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "1 L"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Floral"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-floor-cleaner-floral"
+      ],
+      "createdAt": "2026-04-30T00:00:00.000Z"
+    },
+    {
+      "id": "BX-FC-FLO-5L",
+      "slug": "brightx-floor-cleaner-floral-5-l",
+      "name": "BrightX Floor Cleaner Floral",
+      "brand": "brightx",
+      "category": "floor-cleaner",
+      "subcategory": "Floral",
+      "price": 499,
+      "mrp": 1299,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-05-22-6a1003baaea5d.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a10044a048a6.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a10044a7ae97.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "5 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "BrightX Floor Cleaner in a floral fragrance. A liquid floor cleaner for everyday mopping of washable floors that leaves your rooms smelling fresh.",
+      "highlights": [
+        "Floral fragrance",
+        "For everyday mopping of washable floors",
+        "Dilute, mop and let dry: no rinsing needed for regular use"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "5 L"
+        },
+        {
+          "label": "Fragrance",
+          "value": "Floral"
+        },
+        {
+          "label": "How to use",
+          "value": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        }
+      ],
+      "tags": [
+        "range:brightx-floor-cleaner-floral",
+        "value-pack"
+      ],
+      "createdAt": "2026-05-04T00:00:00.000Z"
+    },
+    {
+      "id": "BX-TC-500",
+      "slug": "brightx-toilet-cleaner-500-ml",
+      "name": "BrightX Toilet Cleaner",
+      "brand": "brightx",
+      "category": "toilet-cleaner",
+      "subcategory": "",
+      "price": 109,
+      "mrp": 299,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-04-29-69f1e1e372311.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a100b902ba69.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a100b91a8f6b.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a100b90d7c82.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "500 ml"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "A thick liquid toilet cleaner that removes stains, limescale and odour from the toilet bowl. The angled nozzle reaches under the rim.",
+      "highlights": [
+        "Thick liquid that clings to the bowl",
+        "Removes stains, limescale and odour",
+        "Angled nozzle reaches under the rim"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "500 ml"
+        },
+        {
+          "label": "How to use",
+          "value": "Apply evenly around the bowl and under the rim, leave for a few minutes, then scrub lightly and flush."
+        }
+      ],
+      "tags": [
+        "range:brightx-toilet-cleaner"
+      ],
+      "createdAt": "2026-05-08T00:00:00.000Z"
+    },
+    {
+      "id": "BX-TC-1L",
+      "slug": "brightx-toilet-cleaner-1-l",
+      "name": "BrightX Toilet Cleaner",
+      "brand": "brightx",
+      "category": "toilet-cleaner",
+      "subcategory": "",
+      "price": 169,
+      "mrp": 499,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-04-29-69f1e1349c8af.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a100a8434c7b.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a100a83b33b1.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "1 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "A thick liquid toilet cleaner that removes stains, limescale and odour from the toilet bowl. The angled nozzle reaches under the rim.",
+      "highlights": [
+        "Thick liquid that clings to the bowl",
+        "Removes stains, limescale and odour",
+        "Angled nozzle reaches under the rim"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "1 L"
+        },
+        {
+          "label": "How to use",
+          "value": "Apply evenly around the bowl and under the rim, leave for a few minutes, then scrub lightly and flush."
+        }
+      ],
+      "tags": [
+        "range:brightx-toilet-cleaner",
+        "bestseller",
+        "featured"
+      ],
+      "createdAt": "2026-05-12T00:00:00.000Z"
+    },
+    {
+      "id": "BX-TC-5L",
+      "slug": "brightx-toilet-cleaner-5-l",
+      "name": "BrightX Toilet Cleaner",
+      "brand": "brightx",
+      "category": "toilet-cleaner",
+      "subcategory": "",
+      "price": 549,
+      "mrp": 1299,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-04-29-69f1e05b69b55.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a1009f08709e.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a1009f2152b6.webp",
+        "https://brightxstain.com/storage/product/2026-05-22-6a1009f183805.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "5 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "A thick liquid toilet cleaner that removes stains, limescale and odour from the toilet bowl. The angled nozzle reaches under the rim.",
+      "highlights": [
+        "Thick liquid that clings to the bowl",
+        "Removes stains, limescale and odour",
+        "Angled nozzle reaches under the rim"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "5 L"
+        },
+        {
+          "label": "How to use",
+          "value": "Apply evenly around the bowl and under the rim, leave for a few minutes, then scrub lightly and flush."
+        }
+      ],
+      "tags": [
+        "range:brightx-toilet-cleaner",
+        "value-pack"
+      ],
+      "createdAt": "2026-05-16T00:00:00.000Z"
+    },
+    {
+      "id": "BX-TC-POWER-1L",
+      "slug": "brightx-power-clean-toilet-cleaner-1-l",
+      "name": "BrightX Power Clean Toilet Cleaner",
+      "brand": "brightx",
+      "category": "toilet-cleaner",
+      "subcategory": "",
+      "price": 499,
+      "mrp": 499,
+      "images": [
+        "https://brightxstain.com/storage/product/2026-05-28-6a1832b832acc.webp",
+        "https://brightxstain.com/storage/product/2026-05-28-6a1832b7a9542.webp",
+        "https://brightxstain.com/storage/product/2026-05-28-6a1832b8b4c23.webp",
+        "https://brightxstain.com/storage/product/2026-05-28-6a1832b8a3ede.webp"
+      ],
+      "badges": [],
+      "colours": [],
+      "sizes": [
+        "1 L"
+      ],
+      "unavailableSizes": [],
+      "sizeLabel": "Size",
+      "stock": 120,
+      "description": "A toilet cleaner for tough stains, yellow marks, limescale and bad odour in the toilet bowl.",
+      "highlights": [
+        "For tough stains and yellow marks",
+        "Tackles limescale and bad odour",
+        "Angled nozzle reaches under the rim"
+      ],
+      "specs": [
+        {
+          "label": "Size",
+          "value": "1 L"
+        }
+      ],
+      "tags": [
+        "range:brightx-power-clean-toilet-cleaner"
+      ],
+      "createdAt": "2026-05-20T00:00:00.000Z"
+    }
+  ]
+}

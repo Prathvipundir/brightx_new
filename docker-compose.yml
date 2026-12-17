@@ -1,0 +1,47 @@
+# Local development infrastructure.
+# The apps run on the host (`npm run dev`); Compose provides the database.
+#   docker compose up -d --wait               -> PostgreSQL
+#   docker compose --profile tools up -d      -> PostgreSQL + pgAdmin
+name: brightxstain
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: brightxstain-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-brightxstain}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-brightxstain}
+      POSTGRES_DB: ${POSTGRES_DB:-brightxstain}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      # Postgres 18+ images keep data under /var/lib/postgresql/<major>/docker.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: brightxstain-pgadmin
+    profiles: ['tools']
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@brightxstain.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - '${PGADMIN_PORT:-5050}:80'
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  pgadmin-data:

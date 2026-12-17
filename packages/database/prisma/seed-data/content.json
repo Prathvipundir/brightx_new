@@ -1,0 +1,137 @@
+{
+  "reviews": {},
+  "faqGroups": [
+    {
+      "title": "Orders & payment",
+      "items": [
+        {
+          "q": "Which payment methods do you accept?",
+          "a": "You can pay with UPI, credit and debit cards, net banking and wallets. Cash on delivery is offered at checkout where it is available for your PIN code."
+        },
+        {
+          "q": "Can I change or cancel my order?",
+          "a": "You can cancel an order from My Orders until it has been packed. After that, please contact customer care and we will help."
+        },
+        {
+          "q": "Do prices include GST?",
+          "a": "Yes. All prices include GST, and a GST invoice is available for every order in My Orders."
+        }
+      ]
+    },
+    {
+      "title": "Delivery",
+      "items": [
+        {
+          "q": "Where do you deliver?",
+          "a": "We deliver across India. Enter your PIN code on any product page to see whether we deliver to you and the estimated delivery date."
+        },
+        {
+          "q": "How can I track my order?",
+          "a": "Once your order ships, you will receive the tracking details. You can also follow it from My Orders or the Track Order page."
+        }
+      ]
+    },
+    {
+      "title": "Returns & refunds",
+      "items": [
+        {
+          "q": "What is your return policy?",
+          "a": "If an item arrives damaged, leaking or is not what you ordered, you can request a return from My Orders within the return window shown on the order."
+        },
+        {
+          "q": "When will I get my refund?",
+          "a": "Refunds are issued to the original payment method once the return is approved. Cash on delivery orders are refunded to your bank account or as store credit."
+        }
+      ]
+    },
+    {
+      "title": "Products",
+      "items": [
+        {
+          "q": "How should I use BrightX floor cleaner and phenyl?",
+          "a": "Dilute as recommended on the label and mop evenly across the surface. No rinsing is needed for regular use."
+        },
+        {
+          "q": "How do I use the toilet cleaner?",
+          "a": "Apply evenly around the bowl and under the rim, leave for a few minutes, then scrub lightly and flush."
+        }
+      ]
+    }
+  ],
+  "announcements": [],
+  "returnReasons": [
+    "Arrived damaged or leaking",
+    "Wrong item delivered",
+    "Item missing from the order",
+    "Not as described",
+    "Changed my mind"
+  ],
+  "rewardsCatalogue": [
+    {
+      "id": "RW1",
+      "title": "₹50 voucher",
+      "cost": 50,
+      "description": "Use on any order above ₹499.",
+      "type": "FIXED",
+      "value": 5000,
+      "minOrderAmount": 49900
+    },
+    {
+      "id": "RW2",
+      "title": "₹100 voucher",
+      "cost": 100,
+      "description": "Use on any order above ₹999.",
+      "type": "FIXED",
+      "value": 10000,
+      "minOrderAmount": 99900
+    },
+    {
+      "id": "RW3",
+      "title": "Free shipping",
+      "cost": 40,
+      "description": "Free standard shipping on your next order.",
+      "type": "FREE_SHIPPING",
+      "value": 0,
+      "minOrderAmount": 0
+    }
+  ],
+  "demoAddresses": [
+    {
+      "id": "ADR-1",
+      "label": "Home",
+      "name": "Ananya Kapoor",
+      "phone": "+91 98200 41736",
+      "line1": "Flat 1202, Sea Breeze Residency",
+      "line2": "Carter Road, Bandra West",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "pincode": "400050",
+      "isDefault": true
+    },
+    {
+      "id": "ADR-2",
+      "label": "Work",
+      "name": "Ananya Kapoor",
+      "phone": "+91 98200 41736",
+      "line1": "5th Floor, Kamala Mills Compound",
+      "line2": "Senapati Bapat Marg, Lower Parel",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "pincode": "400013",
+      "isDefault": false
+    }
+  ],
+  "demoUser": {
+    "name": "Ananya Kapoor",
+    "email": "ananya.kapoor@example.com",
+    "phone": "+91 98200 41736",
+    "birthday": "1994-03-18",
+    "gender": "female",
+    "memberSince": "2025-02-11T10:00:00.000Z",
+    "preferences": {
+      "newsletter": true,
+      "sms": false,
+      "whatsapp": true
+    }
+  }
+}
