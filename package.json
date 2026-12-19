@@ -20,6 +20,8 @@
     "dev:api": "turbo run dev --filter=@brightxstain/api...",
     "build": "turbo run build",
     "build:packages": "turbo run build --filter=./packages/*",
+    "build:api": "turbo run build --filter=@brightxstain/api...",
+    "build:web": "turbo run build --filter=@brightxstain/storefront... --filter=@brightxstain/admin...",
     "start": "turbo run start",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint -- --fix",
