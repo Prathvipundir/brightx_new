@@ -48,9 +48,10 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   if (options.token) headers.Authorization = `Bearer ${options.token}`;
   if (options.cartToken) headers['x-cart-token'] = options.cartToken;
 
+  const url = `${baseUrl()}${path}`;
   let response: Response;
   try {
-    response = await fetch(`${baseUrl()}${path}`, {
+    response = await fetch(url, {
       method: options.method ?? 'GET',
       headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
@@ -59,6 +60,11 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     });
   } catch (error) {
     if ((error as Error).name === 'AbortError') throw error;
+    if (typeof window === 'undefined') {
+      // Server only: name the URL and the network cause (e.g. ECONNREFUSED) in build and server logs.
+      const cause = (error as { cause?: { code?: string; message?: string } }).cause;
+      console.error(`[api] Could not reach ${url}: ${cause?.code ?? cause?.message ?? (error as Error).message}`);
+    }
     throw new ApiError('We could not reach the store. Check your connection and try again.', 0);
   }
   const text = response.status === 204 ? '' : await response.text();
