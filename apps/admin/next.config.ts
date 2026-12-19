@@ -26,8 +26,22 @@ function loadRootEnv(): void {
 
 loadRootEnv();
 
+/**
+ * The admin is served under the path of NEXT_PUBLIC_ADMIN_URL, if it has one:
+ * https://example.com/admin -> basePath "/admin"; https://admin.example.com -> "" (root).
+ */
+function basePathFrom(url: string | undefined): string {
+  if (!url) return '';
+  try {
+    return new URL(url).pathname.replace(/\/+$/, '');
+  } catch {
+    return '';
+  }
+}
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  basePath: basePathFrom(process.env.NEXT_PUBLIC_ADMIN_URL),
   // Lets a second build (for example a test run) live beside the dev server's output.
   distDir: process.env.NEXT_DIST_DIR || '.next',
   images: {

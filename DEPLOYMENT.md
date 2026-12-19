@@ -25,12 +25,12 @@ apps, and Prisma all load it.
 
 ## Target architecture
 
-A typical single-server layout, with Nginx terminating TLS and reverse-proxying to the three
+A typical single-server layout, with Apache terminating TLS and reverse-proxying to the three
 Node processes:
 
 ```
                  ┌─────────────────────────────────────────────────┐
-  Internet  ──▶  │  Nginx (:80 / :443, TLS)                        │
+  Internet  ──▶  │  Apache (:80 / :443, TLS)                       │
                  │    procurewisepro.com        ─▶ storefront :3000│
                  │    admin.procurewisepro.com  ─▶ admin      :3001│
                  │    api.procurewisepro.com    ─▶ api        :4000│
@@ -51,7 +51,7 @@ Log in to the server as a user with `sudo`. Update and install the basics:
 
 ```bash
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y git curl build-essential ca-certificates nginx
+sudo apt install -y git curl build-essential ca-certificates apache2
 ```
 
 ### Install Node.js 22 LTS
@@ -181,7 +181,7 @@ API_PREFIX=api
 CORS_ORIGINS=https://procurewisepro.com,https://admin.procurewisepro.com
 # Turn Swagger docs OFF in production.
 SWAGGER_ENABLED=false
-# Behind Nginx: trust X-Forwarded-* headers so client IPs / rate limiting are correct.
+# Behind Apache: trust X-Forwarded-* headers so client IPs / rate limiting are correct.
 TRUST_PROXY=true
 
 # Logs: JSON (not pretty) in production.
@@ -220,7 +220,7 @@ NEXT_PUBLIC_ADMIN_URL=https://admin.procurewisepro.com
 # Must include the API prefix + version. This is what the browser calls.
 NEXT_PUBLIC_API_URL=https://api.procurewisepro.com/api/v1
 # What the Next.js servers call (build + server rendering): the local API, so the
-# storefront build works before DNS / Nginx / HTTPS are set up.
+# storefront build works before DNS / Apache / HTTPS are set up.
 API_INTERNAL_URL=http://127.0.0.1:4000/api/v1
 ```
 
@@ -233,7 +233,7 @@ API_INTERNAL_URL=http://127.0.0.1:4000/api/v1
   browser can reach (not `localhost`).
 - **`CORS_ORIGINS`** must list the exact public origins of the storefront and admin (scheme +
   host, no trailing slash), or the browser will block API calls.
-- **`TRUST_PROXY=true`** because requests arrive through Nginx.
+- **`TRUST_PROXY=true`** because requests arrive through Apache.
 - **`API_INTERNAL_URL`** must point at the API on this machine (`http://127.0.0.1:4000/api/v1`).
   The storefront build reads brands, categories and products from it (see step 6).
 - Lock down the file: `chmod 600 .env`.
@@ -392,114 +392,99 @@ pm2 restart all                  # restart everything
 
 ---
 
-## 9. Configure Nginx (reverse proxy)
+## 9. Configure Apache (reverse proxy)
 
-### Option A — subdomains (recommended)
-
-Create one site config:
-
-```bash
-sudo nano /etc/nginx/sites-available/brightxstain
-```
-
-```nginx
-# Storefront -> :3000
-server {
-    listen 80;
-    server_name procurewisepro.com www.procurewisepro.com;
-
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Host              $host;
-        proxy_set_header X-Real-IP         $remote_addr;
-        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header Upgrade           $http_upgrade;
-        proxy_set_header Connection        "upgrade";
-    }
-}
-
-# Admin -> :3001
-server {
-    listen 80;
-    server_name admin.procurewisepro.com;
-
-    location / {
-        proxy_pass http://127.0.0.1:3001;
-        proxy_http_version 1.1;
-        proxy_set_header Host              $host;
-        proxy_set_header X-Real-IP         $remote_addr;
-        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header Upgrade           $http_upgrade;
-        proxy_set_header Connection        "upgrade";
-    }
-}
-
-# API -> :4000
-server {
-    listen 80;
-    server_name api.procurewisepro.com;
-    client_max_body_size 10m;   # allow image/file uploads
-
-    location / {
-        proxy_pass http://127.0.0.1:4000;
-        proxy_http_version 1.1;
-        proxy_set_header Host              $host;
-        proxy_set_header X-Real-IP         $remote_addr;
-        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
-```
-
-Enable it and reload:
+Apache receives the public traffic on ports 80/443 and forwards it to the three Node apps
+on `127.0.0.1`. Ubuntu's `apache2` package includes every module needed; turn them on:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/brightxstain /etc/nginx/sites-enabled/
-sudo rm -f /etc/nginx/sites-enabled/default
-sudo nginx -t          # test config
-sudo systemctl reload nginx
+sudo a2enmod proxy proxy_http headers rewrite ssl
+sudo systemctl restart apache2
 ```
+
+> **Hostinger VPS:** if this server also runs other Apache sites (or a panel such as
+> CyberPanel/HestiaCP), keep their configs and only add the file below. Disable Apache's
+> placeholder site (`000-default`) only if nothing else uses it.
+
+### Option A — subdomains (recommended): one file for everything
+
+The whole Apache setup is in the repo as
+[`deploy/apache/procurewisepro.conf`](deploy/apache/procurewisepro.conf), **one file**
+for every name:
+
+| URL | Goes to |
+| --- | --- |
+| `https://procurewisepro.com` | storefront `127.0.0.1:3000` |
+| `https://procurewisepro.com/api/v1/…` | API `127.0.0.1:4000` (path option) |
+| `https://procurewisepro.com/admin` | redirect → `https://admin.procurewisepro.com` |
+| `https://www.procurewisepro.com` | redirect → `https://procurewisepro.com` |
+| `https://admin.procurewisepro.com` | admin `127.0.0.1:3001` |
+| `https://api.procurewisepro.com` | API `127.0.0.1:4000` |
+| `http://…` (any name) | redirect → `https://…` |
+
+It uses one Let's Encrypt certificate for all four names at
+`/etc/letsencrypt/live/procurewisepro.com/` (step 10).
+
+**1. Back up and switch off the old site files.** If certbot already made a
+`procurewisepro-le-ssl.conf` (or the site served a `DocumentRoot` such as
+`/var/www/procurewisepro/public`), it must be disabled: two files claiming the same names
+conflict, and the first one wins.
+
+```bash
+sudo cp -a /etc/apache2/sites-available /root/apache-sites-backup-$(date +%F)
+ls /etc/apache2/sites-enabled/                 # see what is enabled now
+sudo a2dissite procurewisepro-le-ssl.conf      # the old HTTPS file, if present
+sudo a2dissite procurewisepro.conf             # the old HTTP file, if present
+# A file NOT ending in .conf (e.g. procurewisepro.config) is never loaded; remove it:
+sudo rm -f /etc/apache2/sites-available/procurewisepro.config
+```
+
+**2. Install the new file** (copy it from the repo — it is already on the server after
+`git pull`):
+
+```bash
+sudo a2enmod proxy proxy_http headers rewrite ssl alias
+sudo cp /var/www/brightxnew/deploy/apache/procurewisepro.conf /etc/apache2/sites-available/procurewisepro.conf
+sudo a2ensite procurewisepro.conf
+sudo apache2ctl configtest          # must print "Syntax OK"
+sudo systemctl reload apache2
+```
+
+If `configtest` says `options-ssl-apache.conf` or a `.pem` file does not exist, do step 10
+first, then run `configtest` and `reload` again.
+
+**3. DNS.** Each name needs an **A record** pointing at this VPS's IP (Hostinger panel →
+Domains → DNS): `@`, `www`, `admin`, `api`. Check with `dig +short admin.procurewisepro.com`.
 
 ### Option B — path-based (single domain)
 
-If you only have one domain, serve the API under `/api` and the admin under `/admin`:
+If you only have one domain, serve the API under `/api` and the admin under `/admin`.
+The more specific paths must come **before** `/`:
 
-```nginx
-server {
-    listen 80;
-    server_name procurewisepro.com;
-    client_max_body_size 10m;
+```apache
+<VirtualHost *:80>
+    ServerName procurewisepro.com
+    ServerAlias www.procurewisepro.com
+
+    ProxyPreserveHost On
+    ProxyRequests     Off
+    ProxyTimeout      60
+    RequestHeader set X-Forwarded-Proto "expr=%{REQUEST_SCHEME}"
+    LimitRequestBody 10485760
 
     # API: browser calls https://procurewisepro.com/api/v1/...
-    location /api/ {
-        proxy_pass http://127.0.0.1:4000/api/;
-        proxy_http_version 1.1;
-        proxy_set_header Host              $host;
-        proxy_set_header X-Real-IP         $remote_addr;
-        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
+    ProxyPass        /api/ http://127.0.0.1:4000/api/
+    ProxyPassReverse /api/ http://127.0.0.1:4000/api/
 
-    # Admin under /admin (requires the admin app configured for a /admin base path).
-    location /admin/ {
-        proxy_pass http://127.0.0.1:3001/;
-        proxy_http_version 1.1;
-        proxy_set_header Host              $host;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
+    # Admin under /admin. Keep the /admin prefix and NO trailing slash, so /admin itself
+    # matches too. The admin app serves itself under /admin when NEXT_PUBLIC_ADMIN_URL ends in /admin.
+    ProxyPass        /admin http://127.0.0.1:3001/admin
+    ProxyPassReverse /admin http://127.0.0.1:3001/admin
 
-    # Storefront at the root.
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Host              $host;
-        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
+    # Storefront at the root (keep last).
+    ProxyPass        / http://127.0.0.1:3000/
+    ProxyPassReverse / http://127.0.0.1:3000/
+</VirtualHost>
 ```
 
 With this layout set, in `.env` (then rebuild the frontend):
@@ -512,25 +497,40 @@ CORS_ORIGINS=https://procurewisepro.com
 API_PUBLIC_URL=https://procurewisepro.com/api
 ```
 
-> Hosting the admin under a sub-path cleanly requires a Next.js `basePath`, which isn't set in
-> this repo today. **Subdomains (Option A) are the simpler, recommended path.**
+> The admin reads its base path from `NEXT_PUBLIC_ADMIN_URL`: `https://procurewisepro.com/admin`
+> makes it serve every page and asset under `/admin`. That value is baked in at build time, so
+> after changing it run `npm run build:web` and `pm2 restart brightx-admin`.
 
 ---
 
 ## 10. Enable HTTPS (Let's Encrypt)
 
-Install Certbot and obtain certificates. Certbot edits your Nginx config to add TLS and an
-HTTP→HTTPS redirect automatically.
+Install Certbot's Apache plugin and get **one certificate for all four names**. With
+`certonly`, certbot only fetches the certificate: it does not edit the Apache files, so
+`procurewisepro.conf` (step 9) stays as it is, and renewals keep working on their own.
 
 ```bash
-sudo apt install -y certbot python3-certbot-nginx
+sudo apt install -y certbot python3-certbot-apache
 
-# Subdomain setup:
-sudo certbot --nginx -d procurewisepro.com -d www.procurewisepro.com \
-                     -d admin.procurewisepro.com \
-                     -d api.procurewisepro.com
+# Subdomain setup (DNS for all four names must already point at this server):
+# certonly: get/expand the certificate without editing the Apache files.
+sudo certbot certonly --apache --cert-name procurewisepro.com --expand \
+     -d procurewisepro.com -d www.procurewisepro.com \
+     -d admin.procurewisepro.com -d api.procurewisepro.com
+sudo systemctl reload apache2
+
+# Check: "Domains:" must list all four names.
+sudo certbot certificates
 
 # (Single-domain setup: just -d procurewisepro.com -d www.procurewisepro.com)
+```
+
+Then check that each name serves its own certificate
+(an error such as `ERR_TLS_CERT_ALTNAME_INVALID` means a name is missing from the certificate
+or its DNS points elsewhere):
+
+```bash
+curl -sI https://api.procurewisepro.com/api/v1/health | head -1    # expect HTTP/1.1 200
 ```
 
 Certbot installs a renewal timer. Verify it:
@@ -547,13 +547,14 @@ Allow SSH and web traffic only; PostgreSQL and the Node ports stay internal:
 
 ```bash
 sudo ufw allow OpenSSH
-sudo ufw allow 'Nginx Full'
+sudo ufw allow 'Apache Full'
 sudo ufw enable
 sudo ufw status
 ```
 
 Ports **3000, 3001, 4000 and 5432 should NOT be open to the internet** — they are reached only
-through Nginx / localhost.
+through Apache / localhost. (Hostinger also has a firewall in its VPS panel; if you use it,
+allow 22, 80 and 443 there too.)
 
 ---
 
@@ -566,7 +567,7 @@ pm2 status
 # API reachable locally (expect a JSON response):
 curl -i http://127.0.0.1:4000/api/v1/health
 
-# Through Nginx / public (subdomain setup):
+# Through Apache / public (subdomain setup):
 curl -i https://api.procurewisepro.com/api/v1/health
 ```
 
@@ -618,9 +619,11 @@ pm2 restart brightx-storefront brightx-admin
 | `Cannot find module './generated/prisma/client.js'` | The Prisma client wasn't generated — run `npm run db:generate` (or a full `npm run build`). |
 | Browser console shows **CORS** errors | Add the exact storefront/admin origin to `CORS_ORIGINS` (scheme + host, no trailing slash) and restart the API. |
 | Frontend calls `localhost:4000` in production | `NEXT_PUBLIC_API_URL` was wrong at build time. Fix `.env`, then `npm run build` again. |
-| `502 Bad Gateway` from Nginx | The upstream Node app isn't running or is on a different port. Check `pm2 status` / `pm2 logs`. |
-| Rate limiting / client IPs wrong behind Nginx | Ensure `TRUST_PROXY=true` and that Nginx sends `X-Forwarded-*` headers (as in the config above). |
-| Ports already in use | Change `API_PORT` in `.env` (and the API Nginx upstream), or the `--port` in each Next app's `start` script + PM2 args. |
+| `503 Service Unavailable` / `502 Proxy Error` from Apache | The Node app behind it isn't running or is on a different port. Check `pm2 status` / `pm2 logs`, and `/var/log/apache2/brightx-*-error.log`. |
+| Apache: `Invalid command 'ProxyPass'` or `'RequestHeader'` | A module is off. Run `sudo a2enmod proxy proxy_http headers` and `sudo systemctl restart apache2`. |
+| `ERR_TLS_CERT_ALTNAME_INVALID` in the browser or a build | The certificate does not cover that name, or its DNS points elsewhere. Check the A records, then re-run the `certbot certonly` command from step 10 (it lists every name). (The build itself should use `API_INTERNAL_URL`, not the public URL.) |
+| Rate limiting / client IPs wrong behind Apache | Ensure `TRUST_PROXY=true` and that the VirtualHost has `RequestHeader set X-Forwarded-Proto` and the `headers` module is on (step 9). |
+| Ports already in use | Change `API_PORT` in `.env` (and the API `ProxyPass` port in the Apache config), or the `--port` in each Next app's `start` script + PM2 args. |
 
 ---
 
